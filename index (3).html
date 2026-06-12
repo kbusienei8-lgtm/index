@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelvin — UX/UI Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f9fa;
+    --light: #f0f2f5;
+    --border: #e2e6ea;
+    --mid: #8a9099;
+    --dark: #2c3038;
+    --ink: #0f1117;
+    --accent: #1a56db;
+    --accent-light: #e8f0fe;
+    --accent-mid: #4a7fe0;
+    --success: #0d7a4e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5rem;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; align-items: center;
+    gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 0.5rem 1.2rem;
+    transition: background 0.2s, opacity 0.2s !important;
+  }
+  .nav-cta:hover { background: #1446b8 !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+    background: var(--white);
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 6rem 5rem 6rem 5rem;
+    border-right: 1px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 42ch;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #1446b8; }
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--dark);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Social links row */
+  .hero-social {
+    display: flex; gap: 1rem; align-items: center;
+    margin-bottom: 3rem;
+  }
+  .hero-social a {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-social a:hover { color: var(--accent); }
+  .hero-social a svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .hero-social-divider { width: 1px; height: 14px; background: var(--border); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 600;
+    color: var(--ink); line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* Hero right — visual */
+  .hero-right {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 4rem;
+    background: var(--off-white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+  .hv-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--off-white);
+  }
+  .hv-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .hv-dot.r { background: #ff5f57; }
+  .hv-dot.y { background: #ffbd2e; }
+  .hv-dot.g { background: #28ca41; }
+  .hv-url {
+    flex: 1; background: var(--white);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.65rem; color: var(--mid);
+    margin-left: 0.5rem;
+  }
+  .hv-body { padding: 1.5rem; }
+  .hv-nav {
+    display: flex; gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .hv-nav-item {
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--mid);
+  }
+  .hv-nav-item.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+  .hv-hero-block {
+    background: var(--accent);
+    height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .hv-hero-block span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-style: italic;
+    color: rgba(255,255,255,0.9);
+  }
+  .hv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  .hv-card {
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+  }
+  .hv-card-bar {
+    height: 6px; margin-bottom: 0.5rem;
+    background: var(--accent-light);
+    position: relative;
+  }
+  .hv-card-bar::after {
+    content: '';
+    position: absolute; left: 0; top: 0;
+    height: 100%;
+    background: var(--accent);
+  }
+  .hv-card-bar.w80::after { width: 80%; }
+  .hv-card-bar.w60::after { width: 60%; }
+  .hv-card-label {
+    font-size: 0.55rem; color: var(--mid);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .hv-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: var(--success);
+    font-size: 0.55rem; font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hv-tools {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .hv-tool {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.55rem; font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* ── SKILLS BAR ── */
+  .skills-bar {
+    background: var(--ink);
+    padding: 1.2rem 5rem;
+    display: flex; align-items: center;
+    gap: 3rem; overflow: hidden;
+  }
+  .skills-bar-label {
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); white-space: nowrap; flex-shrink: 0;
+  }
+  .skills-list {
+    display: flex; gap: 2.5rem; align-items: center;
+    animation: skillsScroll 20s linear infinite;
+    width: max-content;
+  }
+  .skill-item {
+    font-size: 0.72rem; font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-item::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--accent-mid);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  @keyframes skillsScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT ── */
+  .section {
+    padding: 6rem 5rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 3rem;
+    height: 1px; background: var(--accent);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 600; line-height: 1.2;
+    color: var(--ink); margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT GRID ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text {
+    font-size: 0.95rem;
+    color: var(--mid);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+  .about-highlights {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .about-highlight {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .about-highlight:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(26,86,219,0.08);
+  }
+  .about-highlight-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .about-highlight-icon svg { width: 18px; height: 18px; color: var(--accent); }
+  .about-highlight-title {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.2rem;
+  }
+  .about-highlight-desc {
+    font-size: 0.78rem; color: var(--mid); line-height: 1.6;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    margin-top: 3rem;
+  }
+  .project-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .project-card:hover { background: var(--off-white); }
+  .project-card.featured {
+    grid-column: span 2;
+    background: var(--ink);
+  }
+  .project-card.featured:hover { background: #1a1d26; }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 400;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .project-card.featured .project-num { color: rgba(255,255,255,0.1); }
+  .project-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    margin-bottom: 1rem;
+  }
+  .project-card.featured .project-tag {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+  }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .project-card.featured .project-name { color: var(--white); font-size: 1.6rem; }
+  .project-desc {
+    font-size: 0.82rem; color: var(--mid);
+    line-height: 1.7; margin-bottom: 1.5rem;
+  }
+  .project-card.featured .project-desc { color: rgba(255,255,255,0.55); }
+  .project-tools {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .project-tool {
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--border);
+    color: var(--mid);
+    padding: 0.2rem 0.6rem;
+  }
+  .project-card.featured .project-tool {
+    border-color: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+  }
+  .project-link {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+  .project-card.featured .project-link { color: rgba(255,255,255,0.8); }
+  .project-status {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+  }
+  .status-live { background: #dcfce7; color: var(--success); }
+  .status-wip { background: #fef9c3; color: #854d0e; }
+  .status-case { background: var(--accent-light); color: var(--accent); }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  .timeline {
+    margin-top: 3rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    padding: 0 0 3rem 3rem;
+    position: relative;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--accent);
+  }
+  .timeline-item.current::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(26,86,219,0.15);
+  }
+  .timeline-period {
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .timeline-role {
+    font-size: 1rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.2rem;
+  }
+  .timeline-company {
+    font-size: 0.82rem; color: var(--mid);
+    margin-bottom: 0.75rem;
+  }
+  .timeline-desc {
+    font-size: 0.82rem; color: var(--mid);
+    line-height: 1.7; max-width: 52ch;
+  }
+  .timeline-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+  .timeline-tag {
+    font-size: 0.6rem; font-weight: 500;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    color: var(--dark);
+    padding: 0.18rem 0.55rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--ink);
+    padding: 6rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; color: var(--white);
+    line-height: 1.15; margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .contact-title em { font-style: italic; color: var(--accent-mid); }
+  .contact-desc {
+    font-size: 0.9rem; color: rgba(255,255,255,0.5);
+    line-height: 1.8; margin-bottom: 2.5rem;
+    max-width: 38ch;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .contact-item-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item-icon svg { width: 16px; height: 16px; color: rgba(255,255,255,0.5); }
+  .contact-item-label {
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent-mid); margin-bottom: 0.1rem;
+  }
+  .contact-item-val {
+    font-size: 0.82rem; color: rgba(255,255,255,0.6);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .form-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus { border-color: var(--accent-mid); }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+  textarea.form-input { resize: none; height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: #1446b8; }
+  .form-success {
+    display: none;
+    background: rgba(13,122,78,0.15);
+    border: 1px solid rgba(13,122,78,0.3);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .form-success-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .form-success-title {
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+  .form-success-desc { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+  /* ── PROCESS (Design Process section uses about-highlights layout) ── */
+  .process-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; background: var(--border);
+    border: 1.5px solid var(--border);
+    margin-top: 2rem;
+  }
+  .process-step {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    transition: background 0.2s;
+  }
+  .process-step:hover { background: var(--off-white); }
+  .process-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--border); line-height: 1;
+    margin-bottom: 1rem; display: block;
+  }
+  .process-title {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .process-desc {
+    font-size: 0.78rem; color: var(--mid); line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0c12;
+    padding: 1.5rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-copy {
+    font-size: 0.65rem; color: rgba(255,255,255,0.25);
+    letter-spacing: 0.08em;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-brand span { color: var(--accent-mid); }
+  .footer-links {
+    display: flex; gap: 1.5rem; align-items: center;
+  }
+  .footer-links a {
+    font-size: 0.62rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.25); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links li:nth-child(1),
+    .nav-links li:nth-child(2) { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 3rem 1.5rem 2rem; border-right: none; }
+    .hero-right { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .contact-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .skills-bar { padding: 1rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+    .footer-links { justify-content: center; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Kelvin<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-title">
+      Designing<br>
+      experiences<br>
+      <em>that work.</em>
+    </h1>
+    <p class="hero-desc">
+      UX/UI Designer with a background in healthcare, military service, and client operations. I design digital products that are intuitive, purposeful, and built around real user needs.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://linkedin.com/in/kelvin" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <div class="hero-social-divider"></div>
+      <a href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resume
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">4+</div>
+        <div class="hero-stat-label">Projects</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">B.A.</div>
+        <div class="hero-stat-label">Psychology</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">DFW</div>
+        <div class="hero-stat-label">Texas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser mockup -->
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hv-header">
+        <div class="hv-dot r"></div>
+        <div class="hv-dot y"></div>
+        <div class="hv-dot g"></div>
+        <div class="hv-url">kelvin-ux.portfolio</div>
+      </div>
+      <div class="hv-body">
+        <div class="hv-nav">
+          <span class="hv-nav-item active">Overview</span>
+          <span class="hv-nav-item">Research</span>
+          <span class="hv-nav-item">Prototype</span>
+        </div>
+        <div class="hv-hero-block">
+          <span>User Experience Design</span>
+        </div>
+        <div class="hv-cards">
+          <div class="hv-card">
+            <div class="hv-card-bar w80"></div>
+            <div class="hv-card-label">Usability Score</div>
+          </div>
+          <div class="hv-card">
+            <div class="hv-card-bar w60"></div>
+            <div class="hv-card-label">Task Completion</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="hv-badge">✓ Google Certified</span>
+          <div class="hv-tools">
+            <span class="hv-tool">Figma</span>
+            <span class="hv-tool">UX</span>
+            <span class="hv-tool">UI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS BAR -->
+<div class="skills-bar">
+  <span class="skills-bar-label">Skills</span>
+  <div class="skills-list">
+    <span class="skill-item">UX Research</span>
+    <span class="skill-item">UI Design</span>
+    <span class="skill-item">Figma</span>
+    <span class="skill-item">Wireframing</span>
+    <span class="skill-item">Prototyping</span>
+    <span class="skill-item">User Testing</span>
+    <span class="skill-item">Case Studies</span>
+    <span class="skill-item">Web Design</span>
+    <span class="skill-item">Product Management</span>
+    <span class="skill-item">HTML / CSS</span>
+    <span class="skill-item">Responsive Design</span>
+    <span class="skill-item">UX Research</span>
+    <span class="skill-item">UI Design</span>
+    <span class="skill-item">Figma</span>
+    <span class="skill-item">Wireframing</span>
+    <span class="skill-item">Prototyping</span>
+    <span class="skill-item">User Testing</span>
+    <span class="skill-item">Case Studies</span>
+    <span class="skill-item">Web Design</span>
+    <span class="skill-item">Product Management</span>
+    <span class="skill-item">HTML / CSS</span>
+    <span class="skill-item">Responsive Design</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section reveal">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">A designer who understands people first.</h2>
+      <p class="about-text">
+        My path to UX/UI design is anything but conventional. My background in healthcare taught me how to operate under pressure and focus on people's needs. That same mindset drives how I approach design — every decision is grounded in what the user actually needs, not what looks good on paper.
+      </p>
+      <p class="about-text">
+        I hold a Google UX Design Certificate and a B.A. in Psychology from Wichita State University, which gives me a unique lens on user behavior and cognitive patterns. I currently contribute to UX and product initiatives in the health technology space, helping teams understand user needs and improve digital experiences.
+      </p>
+    </div>
+    <div class="about-highlights">
+      <div class="about-highlight">
+        <div class="about-highlight-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="about-highlight-title">Google UX Design Certificate</div>
+          <div class="about-highlight-desc">Completed full certification covering research, wireframing, prototyping and usability testing.</div>
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div class="about-highlight-title">Healthcare & Emergency Services</div>
+          <div class="about-highlight-desc">Experience supporting people in high-pressure environments continues to influence my user-centered design approach.</div>
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </div>
+        <div>
+          <div class="about-highlight-title">B.A. Psychology — Wichita State University</div>
+          <div class="about-highlight-desc">Deep understanding of human behavior and cognitive patterns applied directly to UX research.</div>
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="about-highlight-title">Based in Dallas–Fort Worth, Texas</div>
+          <div class="about-highlight-desc">Open to remote and local opportunities across the DFW metro area and beyond.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section reveal" style="padding-top:0; border-top:none;">
+  <div class="section-label">Selected Work</div>
+  <h2 class="section-title">Projects that solve real problems.</h2>
+  <div class="projects-grid">
+
+    <!-- Featured — Aeyesafe -->
+    <div class="project-card featured">
+      <span class="project-status status-live">Live Internship</span>
+      <span class="project-num">01</span>
+      <span class="project-tag">UX Design · Product</span>
+      <div class="project-name">Aeyesafe — Senior Safety Monitoring System</div>
+      <p class="project-desc">
+        Supporting UX research and product design initiatives for a senior safety platform. Collaborating with stakeholders to identify user needs, improve workflows, and contribute to user-centered product decisions.
+      </p>
+      <div class="project-tools">
+        <span class="project-tool">Figma</span>
+        <span class="project-tool">UX Research</span>
+        <span class="project-tool">User Interviews</span>
+        <span class="project-tool">Wireframing</span>
+        <span class="project-tool">SWOT Analysis</span>
+      </div>
+      <a href="#contact" class="project-link">View details →</a>
+    </div>
+
+    <!-- Google Course Project -->
+    <div class="project-card">
+      <span class="project-status status-case">Case Study</span>
+      <span class="project-num">02</span>
+      <span class="project-tag">UX/UI · Mobile</span>
+      <div class="project-name">Musician Booking App</div>
+      <p class="project-desc">
+        Designed a responsive musician booking app and website as part of the Google UX Design Certificate program. Full end-to-end project from research to high-fidelity Figma prototype.
+      </p>
+      <div class="project-tools">
+        <span class="project-tool">Figma</span>
+        <span class="project-tool">Prototyping</span>
+        <span class="project-tool">Responsive Design</span>
+      </div>
+      <a href="#contact" class="project-link">View case study →</a>
+    </div>
+
+    <!-- Angelo Thompson -->
+    <div class="project-card">
+      <span class="project-status status-live">Live Site</span>
+      <span class="project-num">03</span>
+      <span class="project-tag">Web Design · Dev</span>
+      <div class="project-name">Angelo Thompson — Musician &amp; Producer</div>
+      <p class="project-desc">
+        Designed and built a full custom landing page for Atlanta &amp; Nashville-based musician and producer Angelo Thompson. Includes embedded audio player with 4 demo tracks, artist gallery, and contact system.
+      </p>
+      <div class="project-tools">
+        <span class="project-tool">HTML/CSS</span>
+        <span class="project-tool">JavaScript</span>
+        <span class="project-tool">UI Design</span>
+        <span class="project-tool">Responsive Design</span>
+      </div>
+      <a href="#contact" class="project-link">View live site →</a>
+    </div>
+
+    <!-- Google Course Case Study -->
+    <div class="project-card">
+      <span class="project-status status-case">Case Study</span>
+      <span class="project-num">04</span>
+      <span class="project-tag">UX Research</span>
+      <div class="project-name">Google UX Design — Case Study</div>
+      <p class="project-desc">
+        Comprehensive UX case study completed as part of Google's professional certificate. Covers the full design thinking process from user research and personas to wireframes and usability testing.
+      </p>
+      <div class="project-tools">
+        <span class="project-tool">User Research</span>
+        <span class="project-tool">Personas</span>
+        <span class="project-tool">Usability Testing</span>
+        <span class="project-tool">Figma</span>
+      </div>
+      <a href="#contact" class="project-link">View case study →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- DESIGN PROCESS -->
+<section class="section reveal">
+  <div class="section-label">Design Process</div>
+  <h2 class="section-title">How I approach product and UX challenges.</h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <span class="process-num">01</span>
+      <div class="process-title">Research</div>
+      <div class="process-desc">User interviews, workflow analysis, and competitive research to ground every decision in evidence.</div>
+    </div>
+    <div class="process-step">
+      <span class="process-num">02</span>
+      <div class="process-title">Define</div>
+      <div class="process-desc">Personas, problem statements, and opportunity identification to clarify what's worth solving.</div>
+    </div>
+    <div class="process-step">
+      <span class="process-num">03</span>
+      <div class="process-title">Design</div>
+      <div class="process-desc">Wireframes, prototypes, and interface design solutions that balance usability with clarity.</div>
+    </div>
+    <div class="process-step">
+      <span class="process-num">04</span>
+      <div class="process-title">Validate</div>
+      <div class="process-desc">Usability testing, stakeholder feedback, and iterative improvements to close the loop.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section reveal">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Where I've worked and what I've built.</h2>
+  <div class="timeline">
+
+    <div class="timeline-item current">
+      <div class="timeline-period">2025 — Present</div>
+      <div class="timeline-role">UX Design Intern &amp; Jr. Product Manager</div>
+      <div class="timeline-company">Aeyesafe — Remote</div>
+      <div class="timeline-desc">
+        Contribute to UX research and product design efforts for a senior safety technology platform. Assist with user research, workflow analysis, wireframing, and stakeholder collaboration to improve user experiences and support product development decisions.
+      </div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">UX Research</span>
+        <span class="timeline-tag">Figma</span>
+        <span class="timeline-tag">Product Design</span>
+        <span class="timeline-tag">Wireframing</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2021 — 2023</div>
+      <div class="timeline-role">Client Services Representative</div>
+      <div class="timeline-company">EverQuote — Remote</div>
+      <div class="timeline-desc">
+        Managed client relationships and service delivery in an insurance marketplace environment. Developed strong communication and client management skills directly applicable to UX stakeholder work.
+      </div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Client Services</span>
+        <span class="timeline-tag">Communication</span>
+        <span class="timeline-tag">Operations</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2018 — 2020</div>
+      <div class="timeline-role">Assistant Safety Manager</div>
+      <div class="timeline-company">Impala Transport</div>
+      <div class="timeline-desc">
+        Oversaw safety compliance and operational risk management in a transport environment. Built process documentation and communication systems that improved team adherence and incident reporting.
+      </div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Safety Management</span>
+        <span class="timeline-tag">Operations</span>
+        <span class="timeline-tag">Compliance</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">U.S. Military Service</div>
+      <div class="timeline-role">Healthcare Specialist (68W)</div>
+      <div class="timeline-company">U.S. Army</div>
+      <div class="timeline-desc">
+        Provided emergency medical care and healthcare support in high-pressure environments. EMT-certified. The discipline and empathy developed here continue to shape my user-centered design approach.
+      </div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Healthcare</span>
+        <span class="timeline-tag">Emergency Medicine</span>
+        <span class="timeline-tag">EMT</span>
+        <span class="timeline-tag">Leadership</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section reveal">
+  <div>
+    <div class="section-label" style="color:rgba(255,255,255,0.4);">Contact</div>
+    <h2 class="contact-title">
+      Let's build<br>
+      something<br>
+      <em>great together.</em>
+    </h2>
+    <p class="contact-desc">
+      Open to UX/UI design roles, freelance projects, and collaborations. Based in Dallas–Fort Worth, Texas — available remotely or locally.
+    </p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-val">Dallas–Fort Worth, Texas</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Currently</div>
+          <div class="contact-item-val">UX Design Intern &amp; Jr. PM at Aeyesafe</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Education</div>
+          <div class="contact-item-val">Google UX Design Certificate · B.A. Psychology, WSU</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-val"><a href="https://linkedin.com/in/kelvin" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.6);text-decoration:none;">linkedin.com/in/kelvin</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cf-name">Name</label>
+          <input class="form-input" id="cf-name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-email">Email</label>
+          <input class="form-input" id="cf-email" type="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cf-subject">Subject</label>
+        <input class="form-input" id="cf-subject" type="text" placeholder="What's this about?">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cf-message">Message</label>
+        <textarea class="form-input" id="cf-message" placeholder="Tell me about your project or opportunity..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✓</div>
+      <div class="form-success-title">Message sent!</div>
+      <div class="form-success-desc">Thanks for reaching out — I'll get back to you within 1–2 business days.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 Kelvin. All Rights Reserved.</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="https://linkedin.com/in/kelvin" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <span class="footer-brand">Kelvin<span>.</span></span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id], .contact-section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+    });
+  });
+
+  // Contact form — sends to Supabase
+  const SUPABASE_URL = 'https://fkmzfldwxqjmslokxzkq.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_hYm9uTFJ-pfaj2yIHhL7sQ_mUJIzMS3';
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = this;
+    const btn = form.querySelector('.form-submit');
+
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+    if (!name || !email || !message) return;
+
+    btn.disabled = true;
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/Message', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ name, email, subject, message })
+      });
+
+      if (!res.ok) throw new Error('Request failed: ' + res.status);
+
+      form.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = originalText;
+      alert('Something went wrong sending your message. Please try again or email me directly.');
+    }
+  });
+</script>
+</body>
+</html>
